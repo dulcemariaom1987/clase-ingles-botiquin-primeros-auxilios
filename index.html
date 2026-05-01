@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏥 First Aid Kit - ¡English Time!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --coral:#FF6B6B; --teal:#4ECDC4; --yellow:#FFD93D;
+  --purple:#9B59B6; --green:#6BCB77; --blue:#4D96FF;
+  --orange:#FF922B; --pink:#FF85A2; --dark:#2D3436; --white:#fff;
+  --shadow:0 8px 32px rgba(0,0,0,0.15); --radius:20px;
+}
+body{
+  font-family:'Nunito',sans-serif; min-height:100vh;
+  background:linear-gradient(135deg,#f093fb,#f5576c,#4facfe,#43e97b);
+  background-size:400% 400%; animation:bgShift 14s ease infinite;
+  overflow-x:hidden;
+}
+@keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.bg-deco{position:fixed;font-size:2rem;opacity:.07;pointer-events:none;animation:floatUp linear infinite;z-index:0;}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-10vh) rotate(360deg)}}
+.container{max-width:920px;margin:0 auto;padding:16px;position:relative;z-index:1;}
+
+/* ── Header ── */
+.main-header{
+  background:rgba(255,255,255,.97);border-radius:var(--radius);
+  padding:18px 28px;margin-bottom:16px;box-shadow:var(--shadow);
+  text-align:center;backdrop-filter:blur(10px);
+}
+.main-header h1{
+  font-family:'Fredoka One',cursive;font-size:clamp(1.5rem,4vw,2.3rem);
+  background:linear-gradient(135deg,var(--coral),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.main-header p{color:#636e72;font-size:0.95rem;margin-top:4px;}
+
+/* ── Nav steps ── */
+.progress-nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.nav-step{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.5);
+  color:#fff;font-size:.9rem;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:all .3s;font-family:'Fredoka One',cursive;
+  backdrop-filter:blur(5px);
+}
+.nav-step.active{background:#fff;color:var(--purple);transform:scale(1.2);box-shadow:0 4px 18px rgba(0,0,0,.3);}
+.nav-step.done{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ── Screens ── */
+.screen{display:none;animation:slideIn .45s ease;}
+.screen.active{display:block;}
+@keyframes slideIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Card ── */
+.card{
+  background:rgba(255,255,255,.97);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 28px;margin-bottom:20px;
+}
+.card h2{font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--dark);margin-bottom:6px;}
+.card>p{color:#636e72;line-height:1.6;margin-bottom:4px;}
+
+/* ── Game header badge ── */
+.game-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.game-num{
+  background:linear-gradient(135deg,var(--coral),var(--orange));color:#fff;
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:1.4rem;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(255,107,107,.4);
+}
+
+/* ── Vocab grid ── */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-top:18px;}
+.vocab-card{
+  background:#fff;border-radius:16px;padding:18px 14px;text-align:center;
+  box-shadow:0 4px 15px rgba(0,0,0,.09);cursor:default;
+  transition:transform .3s,box-shadow .3s;border-top:5px solid var(--coral);
+}
+.vocab-card:nth-child(2n){border-top-color:var(--teal);}
+.vocab-card:nth-child(3n){border-top-color:var(--yellow);}
+.vocab-card:nth-child(4n){border-top-color:var(--purple);}
+.vocab-card:nth-child(5n){border-top-color:var(--green);}
+.vocab-card:nth-child(6n){border-top-color:var(--orange);}
+.vocab-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,.13);}
+.vocab-card .ve{font-size:2.6rem;margin-bottom:8px;display:block;}
+.vocab-card .ven{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--dark);margin-bottom:4px;}
+.vocab-card .ves{font-size:.82rem;color:#636e72;margin-bottom:6px;}
+.vocab-card .vpron{font-size:.78rem;color:var(--blue);font-style:italic;margin-bottom:10px;}
+
+/* ── Speaker button ── */
+.spk{
+  background:none;border:2px solid var(--teal);border-radius:30px;
+  padding:5px 14px;cursor:pointer;color:var(--teal);font-size:.82rem;
+  font-family:'Nunito',sans-serif;font-weight:700;transition:all .2s;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.spk:hover,.spk.on{background:var(--teal);color:#fff;}
+.spk.on{animation:pulse .5s infinite alternate;}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+/* ── Big buttons ── */
+.btn{
+  background:linear-gradient(135deg,var(--coral),var(--orange));color:#fff;
+  border:none;border-radius:50px;padding:13px 36px;
+  font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 5px 20px rgba(255,107,107,.4);transition:transform .2s,box-shadow .2s;
+  display:inline-block;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(255,107,107,.5);}
+.btn:active{transform:translateY(0);}
+.btn.t{background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 5px 20px rgba(78,205,196,.4);}
+.btn.p{background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 5px 20px rgba(155,89,182,.4);}
+.btn.g{background:linear-gradient(135deg,var(--green),var(--teal));box-shadow:0 5px 20px rgba(107,203,119,.4);}
+.btn.y{background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--dark);box-shadow:0 5px 20px rgba(255,217,61,.4);}
+.nav-btns{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;}
+
+/* ── Score badge ── */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;
+  border-radius:50px;padding:7px 18px;font-family:'Fredoka One',cursive;
+  font-size:1rem;
+}
+.badge.o{background:linear-gradient(135deg,var(--orange),var(--coral));}
+
+/* ── Progress bar ── */
+.pbar-wrap{background:#e9ecef;border-radius:50px;height:10px;margin:12px 0;overflow:hidden;}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:50px;transition:width .4s;}
+.pcounter{text-align:center;color:#636e72;margin:4px 0 10px;font-size:.9rem;}
+
+/* ── Answer grid ── */
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.ans-btn{
+  background:#fff;border:3px solid #e0e0e0;border-radius:14px;
+  padding:18px 12px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:700;
+  cursor:pointer;transition:all .2s;text-align:center;color:var(--dark);
+}
+.ans-btn:hover{border-color:var(--teal);background:#f0fffe;transform:scale(1.02);}
+.ans-btn.correct{background:#d4edda;border-color:var(--green);color:#155724;animation:pop .4s;}
+.ans-btn.wrong{background:#f8d7da;border-color:var(--coral);color:#721c24;animation:shake .4s;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ── Feedback ── */
+.feedback{
+  text-align:center;font-family:'Fredoka One',cursive;font-size:1.35rem;
+  padding:14px;border-radius:12px;margin-top:14px;display:none;
+}
+.feedback.ok{background:#d4edda;color:#155724;display:block;}
+.feedback.no{background:#f8d7da;color:#721c24;display:block;}
+
+/* ── Question display ── */
+.q-emoji{font-size:5rem;text-align:center;margin:18px 0;display:block;}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.35rem;text-align:center;color:var(--dark);margin-bottom:16px;}
+.q-sub{text-align:center;color:#636e72;margin-bottom:14px;font-size:.95rem;}
+
+/* ── Type input ── */
+.type-in{
+  width:100%;padding:14px 18px;font-size:1.15rem;font-family:'Nunito',sans-serif;
+  font-weight:700;border:3px solid #e0e0e0;border-radius:12px;text-align:center;
+  outline:none;transition:border-color .2s;margin:14px 0;
+}
+.type-in:focus{border-color:var(--teal);}
+.type-in.ok{border-color:var(--green);background:#d4edda;}
+.type-in.no{border-color:var(--coral);background:#f8d7da;}
+
+/* ── Memory ── */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;}
+.mem-card{aspect-ratio:1;border-radius:12px;cursor:pointer;perspective:600px;min-height:72px;}
+.mem-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s;border-radius:12px;}
+.mem-card.flip .mem-inner{transform:rotateY(180deg);}
+.mem-front,.mem-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+.mem-front{background:linear-gradient(135deg,var(--purple),var(--blue));font-size:1.8rem;color:#fff;}
+.mem-back{background:#fff;transform:rotateY(180deg);border:3px solid var(--teal);font-size:.78rem;color:var(--dark);}
+.mem-card.matched .mem-front{background:linear-gradient(135deg,var(--green),var(--teal));}
+.mem-card.matched .mem-back{border-color:var(--green);background:#d4edda;}
+
+/* ── Scramble ── */
+.letter-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;}
+.lbtn{
+  width:44px;height:44px;background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:#fff;border:none;border-radius:10px;font-family:'Fredoka One',cursive;
+  font-size:1.25rem;cursor:pointer;transition:all .2s;box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.lbtn:hover{transform:translateY(-3px);}
+.lbtn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.slots-row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:14px 0;min-height:52px;}
+.slot{
+  width:38px;height:46px;border-bottom:3px solid var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--purple);
+}
+.slot.sp{border-bottom-color:transparent;width:14px;}
+
+/* ── Welcome ── */
+.wlc{text-align:center;padding:16px 0;}
+.wlc .big-e{font-size:6rem;margin:18px 0;display:block;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.wlc h1{
+  font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,5vw,2.8rem);
+  background:linear-gradient(135deg,var(--coral),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:14px;
+}
+.wlc p{font-size:1rem;color:#636e72;max-width:500px;margin:0 auto 24px;line-height:1.6;}
+.agenda{background:#f8f9fa;border-radius:16px;padding:18px 22px;margin:0 auto 26px;text-align:left;max-width:440px;}
+.agenda p{padding:4px 0;font-size:.95rem;color:var(--dark);}
+
+/* ── Celebration ── */
+.celeb{text-align:center;padding:30px 16px;}
+.celeb h2{
+  font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3.2rem);
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:18px 0;
+}
+.stars-row{font-size:2rem;text-align:center;margin:12px 0;letter-spacing:5px;}
+.final-score{font-family:'Fredoka One',cursive;font-size:2rem;color:var(--purple);margin:16px 0;}
+.final-list{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  background:#f8f9fa;border-radius:16px;padding:20px;margin:20px 0;text-align:left;
+}
+.final-item{
+  background:#fff;border-radius:10px;padding:8px;
+  display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+
+/* ── Confetti ── */
+.confetti-p{
+  position:fixed;border-radius:2px;pointer-events:none;z-index:9999;
+  animation:cfall linear forwards;
+}
+@keyframes cfall{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .vocab-grid{grid-template-columns:repeat(2,1fr);}
+  .mem-grid{grid-template-columns:repeat(4,1fr);}
+  .ans-grid{grid-template-columns:1fr;}
+  .final-list{grid-template-columns:1fr;}
+  .mem-back{font-size:.68rem;}
+}
+</style>
+</head>
+<body>
+<div id="bg-deco"></div>
+<div class="container">
+
+  <!-- Header -->
+  <header class="main-header">
+    <h1>🏥 First Aid Kit &nbsp;·&nbsp; ¡English Time!</h1>
+    <p>¡Aprende el vocabulario del botiquín de primeros auxilios en inglés! 🌟</p>
+  </header>
+
+  <!-- Nav steps -->
+  <div class="progress-nav" id="pnav"></div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 0 – Bienvenida
+  ══════════════════════════════════ -->
+  <div class="screen active" id="s0">
+    <div class="card">
+      <div class="wlc">
+        <span class="big-e">🏥</span>
+        <h1>¡Bienvenida a la Clase!</h1>
+        <p>Hoy aprenderemos el vocabulario de un <strong>botiquín de primeros auxilios</strong> (First Aid Kit) en inglés. ¡Habrá lecciones, juegos y muchos ejercicios! 🎉</p>
+        <div class="agenda">
+          <p style="font-weight:800;margin-bottom:8px;font-size:1rem;">📋 ¿Qué haremos hoy?</p>
+          <p>📚 Aprender 12 palabras nuevas en inglés</p>
+          <p>🧠 Juego de Memoria</p>
+          <p>🎯 ¿Cuál es la Palabra?</p>
+          <p>🔊 Escucha y Elige</p>
+          <p>✏️ ¡A Deletrear!</p>
+          <p>🔤 Ordena las Letras</p>
+          <p>🏆 ¡Quiz Final!</p>
+        </div>
+        <button class="btn" onclick="go(1)">¡Empezar! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 1 – Vocabulario
+  ══════════════════════════════════ -->
+  <div class="screen" id="s1">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">📚</div>
+        <h2>¡Aprende las Palabras!</h2>
+      </div>
+      <p>Aquí están las 12 palabras del botiquín. ¡Haz clic en <strong>🔊 Escuchar</strong> para oír la pronunciación en inglés!</p>
+      <div class="vocab-grid" id="vgrid"></div>
+      <div class="nav-btns">
+        <button class="btn t" onclick="speakAll()">🔊 Escuchar todas</button>
+        <button class="btn" onclick="go(2)">¡Jugar al Memory! 🧠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 2 – Memory
+  ══════════════════════════════════ -->
+  <div class="screen" id="s2">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">🧠</div>
+        <h2>¡Juego de Memoria!</h2>
+      </div>
+      <p>Dale vuelta a las tarjetas y une cada palabra en inglés con su significado en español. ¡Encuentra las 8 parejas!</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;">
+        <div class="badge">✅ Parejas: <span id="mmatch">0</span>/8</div>
+        <div class="badge o">🔄 Intentos: <span id="mtries">0</span></div>
+      </div>
+      <div class="mem-grid" id="mgrid"></div>
+      <div class="feedback" id="mfb"></div>
+      <div class="nav-btns" id="mnav" style="display:none;">
+        <button class="btn t" onclick="initMemory()">🔄 Jugar de nuevo</button>
+        <button class="btn" onclick="go(3)">¡Siguiente Juego! 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 3 – ¿Cuál es la palabra?
+  ══════════════════════════════════ -->
+  <div class="screen" id="s3">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">🎯</div>
+        <h2>¿Cuál es la Palabra?</h2>
+      </div>
+      <p>Mira el emoji y la traducción, luego elige la palabra correcta en inglés. ¡Haz clic en las opciones para escucharlas!</p>
+      <div class="pbar-wrap"><div class="pbar-fill" id="cpb" style="width:0%"></div></div>
+      <div class="pcounter" id="cct">Pregunta 1 de 12</div>
+      <div style="text-align:center;"><div class="badge" style="margin:0 auto 10px;">⭐ Puntos: <span id="csc">0</span></div></div>
+      <span class="q-emoji" id="cemoji"></span>
+      <p class="q-sub" id="ces"></p>
+      <div class="ans-grid" id="cans"></div>
+      <div class="feedback" id="cfb"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 4 – Escucha y elige
+  ══════════════════════════════════ -->
+  <div class="screen" id="s4">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">🔊</div>
+        <h2>¡Escucha y Elige!</h2>
+      </div>
+      <p>Escucha la palabra en inglés haciendo clic en el botón, ¡luego elige el emoji correcto!</p>
+      <div class="pbar-wrap"><div class="pbar-fill" id="lpb" style="width:0%"></div></div>
+      <div class="pcounter" id="lct">Pregunta 1 de 10</div>
+      <div style="text-align:center;"><div class="badge" style="margin:0 auto 10px;">⭐ Puntos: <span id="lsc">0</span></div></div>
+      <div style="text-align:center;margin:28px 0;">
+        <button class="btn p" id="lplaybtn" onclick="playListenWord()">🔊 ¡Escuchar la Palabra!</button>
+      </div>
+      <p class="q-sub">¿Cuál de estos emojis representa la palabra que escuchaste?</p>
+      <div class="ans-grid" id="lans"></div>
+      <div class="feedback" id="lfb"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 5 – Deletrea
+  ══════════════════════════════════ -->
+  <div class="screen" id="s5">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">✏️</div>
+        <h2>¡A Deletrear!</h2>
+      </div>
+      <p>Mira el emoji y la traducción en español, luego <strong>escribe</strong> la palabra en inglés. ¡Puedes pedir pistas!</p>
+      <div class="pbar-wrap"><div class="pbar-fill" id="spb" style="width:0%"></div></div>
+      <div class="pcounter" id="sct">Palabra 1 de 12</div>
+      <div style="text-align:center;"><div class="badge" style="margin:0 auto 10px;">⭐ Puntos: <span id="ssc">0</span></div></div>
+      <span class="q-emoji" id="semoji"></span>
+      <p class="q-text" id="ses"></p>
+      <div style="text-align:center;margin-bottom:10px;">
+        <button class="spk" onclick="speakCurrSpell()">🔊 Escuchar pronunciación</button>
+      </div>
+      <input type="text" class="type-in" id="sinput" placeholder="Escribe aquí en inglés..." onkeypress="if(event.key==='Enter')checkSpell()">
+      <p id="shint" style="text-align:center;color:var(--blue);font-size:.9rem;min-height:22px;margin:4px 0;"></p>
+      <div class="feedback" id="sfb"></div>
+      <div class="nav-btns">
+        <button class="btn y" onclick="hintSpell()">💡 Pista</button>
+        <button class="btn t" onclick="checkSpell()">✅ Comprobar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 6 – Ordena las letras
+  ══════════════════════════════════ -->
+  <div class="screen" id="s6">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">🔤</div>
+        <h2>¡Ordena las Letras!</h2>
+      </div>
+      <p>Las letras están mezcladas. ¡Haz clic en ellas en el orden correcto para formar la palabra en inglés!</p>
+      <div class="pbar-wrap"><div class="pbar-fill" id="rpb" style="width:0%"></div></div>
+      <div class="pcounter" id="rct">Palabra 1 de 12</div>
+      <div style="text-align:center;"><div class="badge" style="margin:0 auto 10px;">⭐ Puntos: <span id="rsc">0</span></div></div>
+      <span class="q-emoji" id="remoji"></span>
+      <p class="q-text" id="res"></p>
+      <div style="text-align:center;margin-bottom:10px;">
+        <button class="spk" onclick="speakCurrScr()">🔊 Escuchar la palabra</button>
+      </div>
+      <div class="slots-row" id="rslots"></div>
+      <div class="letter-pool" id="rpool"></div>
+      <div class="feedback" id="rfb"></div>
+      <div class="nav-btns">
+        <button class="btn y" onclick="clearScramble()">🔄 Borrar todo</button>
+        <button class="btn t" onclick="checkScramble()">✅ Comprobar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 7 – Quiz Final
+  ══════════════════════════════════ -->
+  <div class="screen" id="s7">
+    <div class="card">
+      <div class="game-header">
+        <div class="game-num">🏆</div>
+        <h2>¡Quiz Final!</h2>
+      </div>
+      <p>¡Última prueba! Una mezcla de todos los tipos de preguntas. ¡Tú puedes! 💪</p>
+      <div class="pbar-wrap"><div class="pbar-fill" id="qpb" style="width:0%"></div></div>
+      <div class="pcounter" id="qct">Pregunta 1 de 12</div>
+      <div style="text-align:center;"><div class="badge" style="margin:0 auto 10px;">⭐ Puntos: <span id="qsc">0</span></div></div>
+      <div id="qarea"></div>
+      <div class="feedback" id="qfb"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PANTALLA 8 – Celebración
+  ══════════════════════════════════ -->
+  <div class="screen" id="s8">
+    <div class="card">
+      <div class="celeb">
+        <span style="font-size:5.5rem;display:block;animation:bounce 1s infinite;">🏆</span>
+        <h2>¡FELICITACIONES!</h2>
+        <p style="font-size:1.1rem;color:#636e72;">¡Completaste toda la clase de First Aid Kit!</p>
+        <div class="stars-row" id="fstars"></div>
+        <div class="final-score" id="fsc"></div>
+        <p style="font-weight:700;font-size:1rem;color:var(--dark);margin-bottom:12px;">🏥 Palabras que aprendiste hoy:</p>
+        <div class="final-list" id="flist"></div>
+        <div class="nav-btns">
+          <button class="btn" onclick="restart()">🔄 ¡Jugar de nuevo!</button>
+          <button class="btn t" onclick="go(1)">📚 Repasar vocabulario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ══════════════════════════════════════════
+// DATOS: Vocabulario (12 palabras)
+// ══════════════════════════════════════════
+const V = [
+  {id:0,  en:"Plasters",          es:"Parche / Curita",           emoji:"🩹", pron:"PLAS-ters"},
+  {id:1,  en:"Medicine bottle",   es:"Medicamento en jarabe",      emoji:"🍶", pron:"MED-i-sin BO-tul"},
+  {id:2,  en:"Disposable Mask",   es:"Máscarilla desechable",      emoji:"😷", pron:"dis-POH-za-bul MASK"},
+  {id:3,  en:"Disposable gloves", es:"Guantes desechables",        emoji:"🧤", pron:"dis-POH-za-bul GLUVZ"},
+  {id:4,  en:"Cleaning wipes",    es:"Toallitas de limpieza",      emoji:"🧻", pron:"KLEE-ning WAYPS"},
+  {id:5,  en:"Tissue",            es:"Pañuelos desechables",       emoji:"🤧", pron:"TISH-oo"},
+  {id:6,  en:"Tweezers",          es:"Pinzas quirúrgicas",         emoji:"🔧", pron:"TWEE-zerz"},
+  {id:7,  en:"Wrap bandage",      es:"Vendaje envolvente",         emoji:"🩼", pron:"RAP BAN-dij"},
+  {id:8,  en:"Medical tape",      es:"Cinta médica",               emoji:"📏", pron:"MED-i-kul TAYP"},
+  {id:9,  en:"Thermometer",       es:"Termómetro",                 emoji:"🌡️", pron:"ther-MOM-i-ter"},
+  {id:10, en:"Ointment",          es:"Crema / Ungüento",           emoji:"🧴", pron:"OYNT-ment"},
+  {id:11, en:"Scissors",          es:"Tijeras quirúrgicas",        emoji:"✂️",  pron:"SIZ-erz"},
+];
+
+const STEPS = ['🏠','📚','🧠','🎯','🔊','✏️','🔤','🏆','🌟'];
+const STEP_NAMES = ['Inicio','Vocabulario','Memory','¿Cuál es?','Escucha','Deletrea','Ordena','Quiz Final','¡Final!'];
+let cur = 0, totalPts = 0;
+
+// ══════════════════════════════════════════
+// SPEECH SYNTHESIS
+// ══════════════════════════════════════════
+function say(text, rate=0.82){
+  return new Promise(res=>{
+    if(!window.speechSynthesis){res();return;}
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=rate; u.pitch=1.0;
+    u.onend=res; u.onerror=res;
+    // Try to get a good English voice
+    const voices = window.speechSynthesis.getVoices();
+    const pick = voices.find(v=>v.lang==='en-US'&&v.name.includes('Google'))
+               || voices.find(v=>v.lang.startsWith('en'));
+    if(pick) u.voice=pick;
+    window.speechSynthesis.speak(u);
+  });
+}
+async function sayBtn(btn, text){
+  btn.classList.add('on');
+  await say(text);
+  btn.classList.remove('on');
+}
+async function speakAll(){
+  for(const v of V){ await say(v.en,0.75); await delay(600); }
+}
+
+// ══════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════
+function buildNav(){
+  const nav=document.getElementById('pnav');
+  nav.innerHTML='';
+  STEPS.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='nav-step'+(i===cur?' active':'')+(i<cur?' done':'');
+    b.textContent=i<cur?'✓':s;
+    b.title=STEP_NAMES[i];
+    if(i<=cur) b.onclick=()=>go(i);
+    nav.appendChild(b);
+  });
+}
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(`s${n}`).classList.add('active');
+  cur=n; buildNav(); window.scrollTo(0,0);
+  if(n===2) initMemory();
+  if(n===3) initChoice();
+  if(n===4) initListen();
+  if(n===5) initSpell();
+  if(n===6) initScramble();
+  if(n===7) initQuiz();
+  if(n===8) initCelebration();
+}
+
+// ══════════════════════════════════════════
+// BACKGROUND DECORATION
+// ══════════════════════════════════════════
+(function initBg(){
+  const decos=['➕','🩹','💊','🌡️','🏥','❤️','🔧','✂️'];
+  const cont=document.getElementById('bg-deco');
+  for(let i=0;i<18;i++){
+    const el=document.createElement('div');
+    el.className='bg-deco';
+    el.textContent=decos[Math.floor(Math.random()*decos.length)];
+    el.style.left=Math.random()*100+'%';
+    el.style.fontSize=(1.4+Math.random()*1.8)+'rem';
+    el.style.animationDuration=(9+Math.random()*14)+'s';
+    el.style.animationDelay=(-Math.random()*18)+'s';
+    cont.appendChild(el);
+  }
+})();
+
+// ══════════════════════════════════════════
+// SCREEN 1 – VOCABULARY CARDS
+// ══════════════════════════════════════════
+(function buildVocab(){
+  const grid=document.getElementById('vgrid');
+  V.forEach(v=>{
+    const c=document.createElement('div');
+    c.className='vocab-card';
+    c.innerHTML=`
+      <span class="ve">${v.emoji}</span>
+      <div class="ven">${v.en}</div>
+      <div class="ves">🇪🇸 ${v.es}</div>
+      <div class="vpron">/${v.pron}/</div>
+      <button class="spk" onclick="sayBtn(this,'${v.en}')">🔊 Escuchar</button>
+    `;
+    grid.appendChild(c);
+  });
+})();
+
+// ══════════════════════════════════════════
+// SCREEN 2 – MEMORY GAME
+// ══════════════════════════════════════════
+let mState={flipped:[],matched:0,tries:0,ok:true};
+
+function initMemory(){
+  mState={flipped:[],matched:0,tries:0,ok:true};
+  $('mmatch').textContent='0'; $('mtries').textContent='0';
+  document.getElementById('mfb').className='feedback';
+  document.getElementById('mnav').style.display='none';
+
+  const sel=shuffle([...V]).slice(0,8);
+  const pairs=[];
+  sel.forEach(v=>{
+    pairs.push({uid:`e${v.id}`,type:'en',txt:v.en,mid:v.id});
+    pairs.push({uid:`s${v.id}`,type:'es',txt:`${v.emoji} ${v.es}`,mid:v.id});
+  });
+  shuffle(pairs);
+
+  const grid=$('mgrid');
+  grid.innerHTML='';
+  pairs.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='mem-card';
+    card.dataset.uid=p.uid; card.dataset.mid=p.mid; card.dataset.type=p.type; card.dataset.txt=p.txt;
+    card.innerHTML=`<div class="mem-inner">
+      <div class="mem-front">🏥</div>
+      <div class="mem-back" style="font-size:${p.type==='en'?'.82rem':'.72rem'}">${p.txt}</div>
+    </div>`;
+    card.onclick=()=>flipCard(card);
+    grid.appendChild(card);
+  });
+}
+
+function flipCard(card){
+  if(!mState.ok||card.classList.contains('flip')||card.classList.contains('matched')) return;
+  card.classList.add('flip');
+  if(card.dataset.type==='en') say(card.dataset.txt,0.75);
+  mState.flipped.push(card);
+  if(mState.flipped.length===2){
+    mState.ok=false; mState.tries++;
+    $('mtries').textContent=mState.tries;
+    const [a,b]=mState.flipped;
+    if(a.dataset.mid===b.dataset.mid && a.dataset.type!==b.dataset.type){
+      setTimeout(()=>{
+        a.classList.add('matched'); b.classList.add('matched');
+        mState.matched++; $('mmatch').textContent=mState.matched;
+        mState.flipped=[]; mState.ok=true;
+        confetti(6);
+        if(mState.matched===8){
+          const fb=document.getElementById('mfb');
+          fb.className='feedback ok'; fb.textContent='🎉 ¡Increíble! ¡Completaste el Memory! 🌟';
+          document.getElementById('mnav').style.display='flex';
+          confetti(40); totalPts+=50;
+        }
+      },600);
+    } else {
+      setTimeout(()=>{
+        a.classList.remove('flip'); b.classList.remove('flip');
+        mState.flipped=[]; mState.ok=true;
+      },1200);
+    }
+  }
+}
+
+// ══════════════════════════════════════════
+// SCREEN 3 – MULTIPLE CHOICE (emoji → word)
+// ══════════════════════════════════════════
+let cSt={idx:0,sc:0,ord:[]};
+
+function initChoice(){
+  cSt={idx:0,sc:0,ord:shuffle([...Array(12).keys()])};
+  renderChoice();
+}
+function renderChoice(){
+  if(cSt.idx>=12){totalPts+=cSt.sc;go(4);return;}
+  const v=V[cSt.ord[cSt.idx]];
+  $('cemoji').textContent=v.emoji;
+  $('ces').textContent=`🇪🇸 ${v.es}`;
+  $('cct').textContent=`Pregunta ${cSt.idx+1} de 12`;
+  $('cpb').style.width=`${(cSt.idx/12)*100}%`;
+  $('csc').textContent=cSt.sc;
+  document.getElementById('cfb').className='feedback';
+
+  const wrong=shuffle(V.filter(x=>x.id!==v.id)).slice(0,3);
+  const opts=shuffle([v,...wrong]);
+  const grid=$('cans'); grid.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='ans-btn';
+    b.innerHTML=`<span style="font-size:.75rem;color:#aaa;display:block">🔊 Clic para escuchar</span>${o.en}`;
+    b.onclick=()=>{say(o.en);ansChoice(b,o.id===v.id,v);};
+    grid.appendChild(b);
+  });
+}
+function ansChoice(btn,ok,correct){
+  document.querySelectorAll('#cans .ans-btn').forEach(b=>b.onclick=null);
+  const fb=document.getElementById('cfb');
+  if(ok){btn.classList.add('correct');fb.className='feedback ok';fb.textContent='✅ ¡Correcto! ¡Muy bien! 🌟';cSt.sc+=10;confetti(8);say(correct.en);}
+  else{btn.classList.add('wrong');fb.className='feedback no';fb.textContent=`❌ Era: "${correct.en}" (${correct.es})`;say(correct.en);}
+  cSt.idx++;
+  setTimeout(renderChoice,1900);
+}
+
+// ══════════════════════════════════════════
+// SCREEN 4 – LISTEN AND CHOOSE
+// ══════════════════════════════════════════
+let lSt={idx:0,sc:0,ord:[],curr:null};
+
+function initListen(){
+  lSt={idx:0,sc:0,ord:shuffle([...Array(12).keys()]).slice(0,10),curr:null};
+  renderListen();
+}
+function renderListen(){
+  if(lSt.idx>=10){totalPts+=lSt.sc;go(5);return;}
+  const v=V[lSt.ord[lSt.idx]];
+  lSt.curr=v;
+  $('lct').textContent=`Pregunta ${lSt.idx+1} de 10`;
+  $('lpb').style.width=`${(lSt.idx/10)*100}%`;
+  $('lsc').textContent=lSt.sc;
+  document.getElementById('lfb').className='feedback';
+  document.getElementById('lplaybtn').disabled=false;
+
+  const wrong=shuffle(V.filter(x=>x.id!==v.id)).slice(0,3);
+  const opts=shuffle([v,...wrong]);
+  const grid=$('lans'); grid.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='ans-btn';
+    b.style.fontSize='2.3rem';
+    b.innerHTML=`${o.emoji}<br><span style="font-size:.78rem;color:#636e72">${o.es}</span>`;
+    b.onclick=()=>ansListen(b,o.id===v.id,v);
+    grid.appendChild(b);
+  });
+}
+function playListenWord(){
+  const btn=document.getElementById('lplaybtn');
+  btn.disabled=true;
+  say(lSt.curr.en,0.72).then(()=>btn.disabled=false);
+}
+function ansListen(btn,ok,correct){
+  document.querySelectorAll('#lans .ans-btn').forEach(b=>b.onclick=null);
+  const fb=document.getElementById('lfb');
+  if(ok){btn.classList.add('correct');fb.className='feedback ok';fb.textContent=`✅ ¡Correcto! Era "${correct.en}" 🌟`;lSt.sc+=10;confetti(8);}
+  else{btn.classList.add('wrong');fb.className='feedback no';fb.textContent=`❌ Era "${correct.en}" ${correct.emoji}`;say(correct.en);}
+  lSt.idx++;
+  setTimeout(renderListen,1900);
+}
+
+// ══════════════════════════════════════════
+// SCREEN 5 – SPELLING
+// ══════════════════════════════════════════
+let sSt={idx:0,sc:0,ord:[],hl:0};
+
+function initSpell(){
+  sSt={idx:0,sc:0,ord:shuffle([...Array(12).keys()]),hl:0};
+  renderSpell();
+}
+function renderSpell(){
+  if(sSt.idx>=12){totalPts+=sSt.sc;go(6);return;}
+  const v=V[sSt.ord[sSt.idx]];
+  sSt.hl=0;
+  $('semoji').textContent=v.emoji;
+  $('ses').textContent=`🇪🇸 ${v.es}`;
+  $('sct').textContent=`Palabra ${sSt.idx+1} de 12`;
+  $('spb').style.width=`${(sSt.idx/12)*100}%`;
+  $('ssc').textContent=sSt.sc;
+  $('sinput').value=''; $('sinput').className='type-in';
+  $('shint').textContent='';
+  document.getElementById('sfb').className='feedback';
+  setTimeout(()=>$('sinput').focus(),80);
+}
+function speakCurrSpell(){say(V[sSt.ord[sSt.idx]].en,0.65);}
+function hintSpell(){
+  const v=V[sSt.ord[sSt.idx]];
+  const hints=[
+    `Tiene ${v.en.length} letras`,
+    `Empieza con "${v.en[0].toUpperCase()}"`,
+    `Comienza: "${v.en.slice(0,Math.ceil(v.en.length/3)).toUpperCase()}..."`,
+  ];
+  $('shint').textContent=`💡 ${hints[sSt.hl]}`;
+  sSt.hl=Math.min(sSt.hl+1,hints.length-1);
+}
+function checkSpell(){
+  const v=V[sSt.ord[sSt.idx]];
+  const typed=$('sinput').value.trim().toLowerCase();
+  const fb=document.getElementById('sfb');
+  if(typed===v.en.toLowerCase()){
+    $('sinput').className='type-in ok';
+    fb.className='feedback ok'; fb.textContent=`✅ ¡Correcto! "${v.en}" 🌟`;
+    sSt.sc+=10; confetti(8); say(v.en);
+  } else {
+    $('sinput').className='type-in no';
+    fb.className='feedback no'; fb.textContent=`❌ Era: "${v.en}". ¡Sigue practicando!`;
+    say(v.en);
+  }
+  sSt.idx++;
+  setTimeout(renderSpell,2100);
+}
+
+// ══════════════════════════════════════════
+// SCREEN 6 – SCRAMBLE
+// ══════════════════════════════════════════
+let rSt={idx:0,sc:0,ord:[],placed:[],avail:[]};
+
+function initScramble(){
+  rSt={idx:0,sc:0,ord:shuffle([...Array(12).keys()]),placed:[],avail:[]};
+  renderScramble();
+}
+function renderScramble(){
+  if(rSt.idx>=12){totalPts+=rSt.sc;go(7);return;}
+  const v=V[rSt.ord[rSt.idx]];
+  const letters=v.en.replace(/ /g,'');
+  rSt.placed=new Array(letters.length).fill(null);
+  rSt.avail=shuffle(letters.split('')).map((ch,i)=>({ch,i,used:false}));
+
+  $('remoji').textContent=v.emoji;
+  $('res').textContent=`🇪🇸 ${v.es}`;
+  $('rct').textContent=`Palabra ${rSt.idx+1} de 12`;
+  $('rpb').style.width=`${(rSt.idx/12)*100}%`;
+  $('rsc').textContent=rSt.sc;
+  document.getElementById('rfb').className='feedback';
+
+  // Build slots (spaces are decorative dividers)
+  const slotsEl=$('rslots'); slotsEl.innerHTML='';
+  let li=0;
+  for(const ch of v.en){
+    const d=document.createElement('div');
+    if(ch===' '){d.className='slot sp';}
+    else{d.className='slot';d.dataset.i=li++;d.textContent='';}
+    slotsEl.appendChild(d);
+  }
+  renderPool();
+}
+function renderPool(){
+  const pool=$('rpool'); pool.innerHTML='';
+  rSt.avail.forEach((item,i)=>{
+    const b=document.createElement('button');
+    b.className='lbtn'; b.textContent=item.ch.toUpperCase(); b.disabled=item.used;
+    b.onclick=()=>placeL(i);
+    pool.appendChild(b);
+  });
+}
+function placeL(pi){
+  if(rSt.avail[pi].used) return;
+  const nxt=rSt.placed.indexOf(null);
+  if(nxt===-1) return;
+  rSt.placed[nxt]={ch:rSt.avail[pi].ch,pi};
+  rSt.avail[pi].used=true;
+  updateSlots(); renderPool();
+}
+function updateSlots(){
+  const slots=document.querySelectorAll('#rslots .slot:not(.sp)');
+  slots.forEach((sl,i)=>{
+    sl.textContent=rSt.placed[i]?rSt.placed[i].ch.toUpperCase():'';
+  });
+}
+function clearScramble(){
+  rSt.placed=new Array(rSt.placed.length).fill(null);
+  rSt.avail.forEach(a=>a.used=false);
+  updateSlots(); renderPool();
+}
+function checkScramble(){
+  const v=V[rSt.ord[rSt.idx]];
+  const typed=rSt.placed.map(p=>p?p.ch:'').join('').toLowerCase();
+  const correct=v.en.replace(/ /g,'').toLowerCase();
+  const fb=document.getElementById('rfb');
+  if(typed===correct){
+    fb.className='feedback ok'; fb.textContent=`✅ ¡Correcto! "${v.en}" 🌟`;
+    rSt.sc+=10; confetti(8); say(v.en);
+  } else {
+    fb.className='feedback no'; fb.textContent=`❌ Era: "${v.en}". ¡Inténtalo de nuevo!`;
+    say(v.en);
+  }
+  rSt.idx++;
+  setTimeout(renderScramble,2100);
+}
+function speakCurrScr(){say(V[rSt.ord[rSt.idx]].en,0.65);}
+
+// ══════════════════════════════════════════
+// SCREEN 7 – QUIZ FINAL
+// ══════════════════════════════════════════
+let qSt={idx:0,sc:0,ord:[],types:[]};
+
+function initQuiz(){
+  const ord=shuffle([...Array(12).keys()]);
+  qSt={idx:0,sc:0,ord,types:ord.map((_,i)=>i%3)};
+  renderQuiz();
+}
+function renderQuiz(){
+  if(qSt.idx>=12){totalPts+=qSt.sc;go(8);return;}
+  const v=V[qSt.ord[qSt.idx]];
+  const type=qSt.types[qSt.idx];
+  $('qct').textContent=`Pregunta ${qSt.idx+1} de 12`;
+  $('qpb').style.width=`${(qSt.idx/12)*100}%`;
+  $('qsc').textContent=qSt.sc;
+  document.getElementById('qfb').className='feedback';
+  const area=$('qarea'); area.innerHTML='';
+
+  if(type===0){
+    // Emoji → elige palabra
+    area.innerHTML=`<span class="q-emoji">${v.emoji}</span>
+    <p class="q-sub">🇪🇸 ${v.es}</p>
+    <p class="q-sub">¿Cuál es la palabra en inglés?</p>
+    <div class="ans-grid" id="qans"></div>`;
+    const wrong=shuffle(V.filter(x=>x.id!==v.id)).slice(0,3);
+    shuffle([v,...wrong]).forEach(o=>{
+      const b=document.createElement('button');
+      b.className='ans-btn';
+      b.innerHTML=`<span style="font-size:.72rem;color:#aaa;display:block">🔊</span>${o.en}`;
+      b.onclick=()=>{say(o.en);ansQuiz(b,o.id===v.id,v);};
+      $('qans').appendChild(b);
+    });
+  } else if(type===1){
+    // Palabra → elige emoji
+    area.innerHTML=`<p class="q-text">${v.en}</p>
+    <div style="text-align:center;margin-bottom:10px;">
+      <button class="spk" onclick="say('${v.en}')">🔊 Escuchar</button>
+    </div>
+    <p class="q-sub">¿Cuál emoji corresponde a esta palabra?</p>
+    <div class="ans-grid" id="qans"></div>`;
+    const wrong=shuffle(V.filter(x=>x.id!==v.id)).slice(0,3);
+    shuffle([v,...wrong]).forEach(o=>{
+      const b=document.createElement('button');
+      b.className='ans-btn'; b.style.fontSize='2.3rem';
+      b.innerHTML=`${o.emoji}<br><span style="font-size:.78rem;color:#636e72">${o.es}</span>`;
+      b.onclick=()=>ansQuiz(b,o.id===v.id,v);
+      $('qans').appendChild(b);
+    });
+  } else {
+    // Escribe la palabra
+    area.innerHTML=`<span class="q-emoji">${v.emoji}</span>
+    <p class="q-text">🇪🇸 ${v.es}</p>
+    <div style="text-align:center;margin-bottom:10px;">
+      <button class="spk" onclick="say('${v.en}',0.65)">🔊 Escuchar pronunciación</button>
+    </div>
+    <input type="text" class="type-in" id="qinput" placeholder="Escribe en inglés..." onkeypress="if(event.key==='Enter')checkQuizType()">
+    <div class="nav-btns"><button class="btn t" onclick="checkQuizType()">✅ Comprobar</button></div>`;
+    setTimeout(()=>document.getElementById('qinput')?.focus(),80);
+  }
+}
+function ansQuiz(btn,ok,correct){
+  document.querySelectorAll('#qans .ans-btn').forEach(b=>b.onclick=null);
+  const fb=document.getElementById('qfb');
+  if(ok){btn.classList.add('correct');fb.className='feedback ok';fb.textContent=`✅ ¡Perfecto! "${correct.en}" 🌟`;qSt.sc+=10;confetti(8);say(correct.en);}
+  else{btn.classList.add('wrong');fb.className='feedback no';fb.textContent=`❌ Era: "${correct.en}" ${correct.emoji}`;say(correct.en);}
+  qSt.idx++;
+  setTimeout(renderQuiz,1900);
+}
+function checkQuizType(){
+  const v=V[qSt.ord[qSt.idx]];
+  const inp=document.getElementById('qinput');
+  const typed=(inp?.value||'').trim().toLowerCase();
+  const fb=document.getElementById('qfb');
+  if(typed===v.en.toLowerCase()){
+    inp.className='type-in ok';
+    fb.className='feedback ok'; fb.textContent=`✅ ¡Correcto! "${v.en}" 🌟`;
+    qSt.sc+=10; confetti(8); say(v.en);
+  } else {
+    inp.className='type-in no';
+    fb.className='feedback no'; fb.textContent=`❌ Era: "${v.en}"`;
+    say(v.en);
+  }
+  qSt.idx++;
+  setTimeout(renderQuiz,2100);
+}
+
+// ══════════════════════════════════════════
+// SCREEN 8 – CELEBRATION
+// ══════════════════════════════════════════
+function initCelebration(){
+  const max=50+120+100+120+120+120;
+  const pct=totalPts/max;
+  const stars=pct>.9?5:pct>.75?4:pct>.6?3:pct>.4?2:1;
+  $('fstars').textContent='⭐'.repeat(stars)+'☆'.repeat(5-stars);
+  $('fsc').textContent=`Puntuación Total: ${totalPts} puntos 🏆`;
+
+  const list=$('flist'); list.innerHTML='';
+  V.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='final-item';
+    d.innerHTML=`<span style="font-size:1.5rem">${v.emoji}</span>
+    <span style="font-size:.85rem"><strong>${v.en}</strong><br><span style="color:#636e72">${v.es}</span></span>
+    <button class="spk" style="margin-left:auto;padding:4px 10px;font-size:.75rem" onclick="say('${v.en}')">🔊</button>`;
+    list.appendChild(d);
+  });
+  confetti(70);
+}
+function restart(){totalPts=0;go(0);}
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+function shuffle(a){
+  const b=[...a];
+  for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+  return b;
+}
+function $(id){return document.getElementById(id);}
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+
+function confetti(n=10){
+  const cols=['#FF6B6B','#4ECDC4','#FFD93D','#9B59B6','#6BCB77','#4D96FF','#FF922B','#FF85A2'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='confetti-p';
+      el.style.cssText=`left:${Math.random()*100}vw;background:${cols[Math.floor(Math.random()*cols.length)]};width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.4}s;`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3500);
+    },i*45);
+  }
+}
+
+// Preload voices on interaction
+document.addEventListener('click',()=>{
+  if(window.speechSynthesis) window.speechSynthesis.getVoices();
+},{once:true});
+
+// ── INIT ──
+buildNav();
+</script>
+</body>
+</html>
